@@ -1,0 +1,6 @@
+@Taz.CA_SOLID_SDD.Presentation_HostAddress = http://localhost:5182
+
+GET {{Taz.CA_SOLID_SDD.Presentation_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
