@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🧪 Executando a suite de testes automatizados..."
+dotnet test --no-build
+
+echo "🚀 Todos os testes passaram! Subindo codigo..."

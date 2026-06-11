@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.6.11822.322 stable
+VisualStudioVersion = 18.6.11822.322
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taz.CA-SOLID-SDD.Domain", "Taz.CA-SOLID-SDD.Domain\Taz.CA-SOLID-SDD.Domain.csproj", "{8543D6F0-3A55-48FA-A87F-F292740899A7}"
 EndProject
@@ -18,6 +18,11 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taz.CA-SOLID-SDD.Infrastructure", "Taz.CA-SOLID-SDD.Infrastructure\Taz.CA-SOLID-SDD.Infrastructure.csproj", "{C9A42B98-3F91-44CE-9621-4D1FF941E635}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taz.CA-SOLID-SDD.Infrastructure.Tests", "Tests\Taz.CA-SOLID-SDD.Infrastructure.Tests\Taz.CA-SOLID-SDD.Infrastructure.Tests.csproj", "{DD5FE00B-9218-4025-B99C-B1BE4D23F54E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{A9D68D14-D796-47A4-99EA-C0435A782E2A}"
+	ProjectSection(SolutionItems) = preProject
+		.copilotignore = .copilotignore
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

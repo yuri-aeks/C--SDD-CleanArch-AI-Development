@@ -8,16 +8,18 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Flurl.Http" Version="4.0.2" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.9" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.1" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Taz.CA-SOLID-SDD.Application\Taz.CA-SOLID-SDD.Application.csproj" />
     <ProjectReference Include="..\Taz.CA-SOLID-SDD.Domain\Taz.CA-SOLID-SDD.Domain.csproj" />
+    <ProjectReference Include="..\Taz.CA-SOLID-SDD.Infrastructure\Taz.CA-SOLID-SDD.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Handlers\" />
     <Folder Include="Interfaces\" />
     <Folder Include="Mappers\" />
     <Folder Include="Validators\" />

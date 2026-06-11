@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "⚙️  Rodando dotnet format para padronizacao de codigo..."
+dotnet format
+
+echo "🔨  Verificando se a solucao compila..."
+dotnet build --no-restore 
+
+echo "✅ Pre-commit finalizado com sucesso! Codigo limpo."
