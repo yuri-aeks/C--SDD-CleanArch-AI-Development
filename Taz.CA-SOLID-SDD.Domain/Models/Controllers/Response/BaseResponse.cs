@@ -1,4 +1,4 @@
-﻿namespace Taz.CA_SOLID_SDD.Domain.Models
+﻿namespace Taz.CA_SOLID_SDD.Domain.Models.Controllers.Response
 {
     public class BaseResponse<T>
     {

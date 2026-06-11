@@ -1,40 +1,38 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<RootNamespace>Taz.CA_SOLID_SDD.Presentation</RootNamespace>
+		<UserSecretsId>b5797260-c5a3-49fc-91df-5f248f35d846</UserSecretsId>
+	</PropertyGroup>
 
-  <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <RootNamespace>Taz.CA_SOLID_SDD.Presentation</RootNamespace>
-  </PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Flurl.Http" Version="4.0.2" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.9" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.1" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Flurl.Http" Version="4.0.2" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.9" />
-    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.1" />
-  </ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Taz.CA-SOLID-SDD.Application\Taz.CA-SOLID-SDD.Application.csproj" />
+		<ProjectReference Include="..\Taz.CA-SOLID-SDD.Domain\Taz.CA-SOLID-SDD.Domain.csproj" />
+		<ProjectReference Include="..\Taz.CA-SOLID-SDD.Infrastructure\Taz.CA-SOLID-SDD.Infrastructure.csproj" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Taz.CA-SOLID-SDD.Application\Taz.CA-SOLID-SDD.Application.csproj" />
-    <ProjectReference Include="..\Taz.CA-SOLID-SDD.Domain\Taz.CA-SOLID-SDD.Domain.csproj" />
-    <ProjectReference Include="..\Taz.CA-SOLID-SDD.Infrastructure\Taz.CA-SOLID-SDD.Infrastructure.csproj" />
-  </ItemGroup>
+	<ItemGroup>
+		<Folder Include="Interfaces\" />
+		<Folder Include="Mappers\" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Interfaces\" />
-    <Folder Include="Mappers\" />
-    <Folder Include="Validators\" />
-  </ItemGroup>
+	<ItemGroup>
+		<Content Update="appsettings.json">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
 
-  <ItemGroup>
-    <Content Update="appsettings.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Update="Taz.CA-SOLID-SDD.Presentation.http">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
-
+	<ItemGroup>
+		<None Update="Taz.CA-SOLID-SDD.Presentation.http">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
 </Project>

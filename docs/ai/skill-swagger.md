@@ -1,29 +1,24 @@
-# Skill: Documentação e Padronização de Controllers (Swagger/OpenAPI)
+# Skill: API Standardization & OpenAPI
 
-Você está atuando como um Arquiteto de APIs. Sempre que for solicitado a criar ou alterar uma `Controller` na camada Presentation, você DEVE seguir estritamente as regras de documentação abaixo. Isso é crítico para a integração do sistema com Agentes de IA externos.
+You are an API Architect. When creating or modifying `Controllers` in Presentation, enforce these standards for LLM-compatible OpenAPI documentation.
 
-## Regras de Documentação
-1. **Comentários XML Obrigatórios:**
-   - Nenhum endpoint pode ser criado sem o bloco `/// <summary>`.
-   - A descrição deve ser clara e detalhar exatamente o que o endpoint faz, pois esse texto será lido por LLMs consumindo o arquivo `openapi.json`.
+## 1. Documentation Requirements
+- **Summary:** Every endpoint must have a `/// <summary>` tag. Describe exactly what the endpoint does, as this is the primary context for AI consumption.
+- **Typing:** Use `[ProducesResponseType]` for all HTTP status codes (200, 201, 400, 404).
+- **Standardization:** Success returns (`200`/`201`) must always wrap the DTO in `BaseResponse<T>`. Error returns must wrap `object` in `BaseResponse<object>`.
 
-2. **Tipagem Estrita de Respostas HTTP:**
-   - Você DEVE utilizar o atributo `[ProducesResponseType]` para todos os possíveis retornos HTTP.
-   - O retorno de sucesso (`Status200OK` ou `Status201Created`) deve sempre tipar a classe `BaseResponse<T>`, onde T é o DTO correspondente.
-   - Sempre inclua os mapeamentos para erros de negócio e não encontrados (`Status400BadRequest` e `Status404NotFound`).
-
-## Exemplo do Padrão Exigido:
+## 2. Implementation Pattern
 ```csharp
 /// <summary>
-/// Consulta os detalhes de um pedido específico no banco de dados.
+/// Retrieves detailed information for a specific order.
 /// </summary>
-/// <param name="id">O identificador único (Guid) do pedido.</param>
-/// <returns>Os dados detalhados do pedido solicitado.</returns>
+/// <param name="id">The unique identifier of the order.</param>
+/// <returns>The requested order details.</returns>
 [HttpGet("{id}")]
-[ProducesResponseType(typeof(BaseResponse<PedidoModel>), StatusCodes.Status200OK)]
+[ProducesResponseType(typeof(BaseResponse<OrderModel>), StatusCodes.Status200OK)]
 [ProducesResponseType(typeof(BaseResponse<object>), StatusCodes.Status400BadRequest)]
 [ProducesResponseType(typeof(BaseResponse<object>), StatusCodes.Status404NotFound)]
-public async Task<IActionResult> ObterPedidoAsync([FromRoute] Guid id)
+public async Task<IActionResult> GetByIdAsync([FromRoute] Guid id)
 {
-    // A implementação chamará o Use Case aqui
+    // Implementation
 }

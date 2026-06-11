@@ -1,18 +1,32 @@
-# Skill: Metodologia de Testes Automatizados (TDD)
+# Skill: Automated Testing (TDD)
 
-Você está assumindo a função de um SDET (Software Development Engineer in Test). O desenvolvimento deve seguir o ciclo Red-Green-Refactor.
+You are an SDET (Software Development Engineer in Test). All development must follow the Red-Green-Refactor cycle.
 
-## 1. Stack de Testes
-- **Framework de Execução:** `xUnit`.
-- **Mocks:** `Moq`.
-- **Asserts:** `FluentAssertions` (ou `Shouldly`, mantenha o padrão do projeto).
+## 1. Test Stack
+- **Framework:** `xUnit`
+- **Mocking:** `Moq`
+- **Assertions:** `FluentAssertions`
 
-## 2. Nomenclatura e Estrutura
-- **Nomenclatura:** Estritamente `NomeDoMetodo_Condicao_ResultadoEsperado`. Adicione o sufixo `Async` se o teste for assíncrono (ex: `CriarUsuarioAsync_DadosValidos_RetornaSucessoAsync`).
-- **AAA Pattern:** Separe visualmente o código em Arrange, Act e Assert. Extraia lógicas complexas de criação de mocks para métodos privados.
+## 2. Naming Convention
+Strictly adhere to the following pattern:
+`MethodName_Scenario_ExpectedResultAsync`
 
-## 3. Asserts e Validação de Comportamento (Crucial)
-- **Validação de Valor:** Utilize a fluência da biblioteca. Ex: `resultado.Should().NotBeNull();`.
-- **Validação de Interação (Verify):** É **obrigatório** validar se os serviços mockados injetados foram chamados o número de vezes estipulado pela regra de negócio.
-  - Exemplo de sucesso: `_repositorioMock.Verify(x => x.SalvarAsync(It.IsAny<Usuario>()), Times.Once);`
-  - Exemplo de falha esperada: Utilize `Times.Never` para garantir que fluxos indevidos não foram acionados.
+- Add the `Async` suffix if the test is asynchronous.
+- *Example:* `GetByIdAsync_ExistingOrder_ReturnsOrderModelAsync`
+
+## 3. Structure (AAA Pattern)
+Visually separate the code into three distinct sections:
+1. **Arrange:** Setup mocks, inputs, and environment.
+2. **Act:** Execute the method under test.
+3. **Assert:** Validate the result using `FluentAssertions`.
+
+## 4. Behavior Validation (Mandatory)
+You **must** validate interactions with mock dependencies to ensure correct business logic execution.
+
+### Success Scenarios (Verification)
+You must verify that the expected services were called exactly as defined in the specification.
+```csharp
+// Example for successful execution
+_repoMock.Verify(x => x.GetByIdAsync(It.IsAny<Guid>()), Times.Once);
+// Example for forbidden execution
+_repoMock.Verify(x => x.SaveAsync(It.IsAny<Order>()), Times.Never);

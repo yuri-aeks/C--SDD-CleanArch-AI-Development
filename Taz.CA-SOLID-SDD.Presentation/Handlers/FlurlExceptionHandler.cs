@@ -1,6 +1,6 @@
 ﻿using Flurl.Http;
 using Microsoft.AspNetCore.Diagnostics;
-using Taz.CA_SOLID_SDD.Domain.Models;
+using Taz.CA_SOLID_SDD.Domain.Models.Controllers.Response;
 
 namespace Taz.CA_SOLID_SDD.Presentation.Handlers
 {
